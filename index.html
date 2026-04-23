@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, #f4e6d2 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #ead3b4 0%, transparent 28%),
+        linear-gradient(180deg, #f7f0e8 0%, #efe3d2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #4f3c2f;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 250, 245, 0.88);
+      border: 3px solid #c9a46a;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(83, 55, 24, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .card::before {
+      background: #e9d2b0;
+      top: -80px;
+      left: -60px;
+    }
+
+    .card::after {
+      background: #e7c89e;
+      bottom: -90px;
+      right: -60px;
+    }
+
+    .inner {
+      position: relative;
+      z-index: 1;
+      padding: 50px 32px 38px;
+      text-align: center;
+    }
+
+    .top-text {
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #9b7a48;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .mini-line {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a46a, transparent);
+      margin: 0 auto 18px;
+    }
+
+    .sub-text {
+      font-size: 18px;
+      color: #7d654e;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .names-box {
+      position: relative;
+      padding: 36px 0 24px;
+      margin-bottom: 18px;
+      min-height: 210px;
+      overflow: hidden;
+    }
+
+    .name {
+      font-size: 74px;
+      line-height: 1;
+      color: #2f241c;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ampersand {
+      font-size: 52px;
+      color: #b48945;
+      margin: 8px 0;
+      font-weight: bold;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* RINGS AREA */
+    .rings-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ring-mover {
+      position: absolute;
+      top: 56px;
+      width: 95px;
+      height: 95px;
+    }
+
+    .ring-left {
+      left: calc(50% - 145px);
+      animation: moveFromLeft 5s ease-in-out infinite;
+    }
+
+    .ring-right {
+      left: calc(50% + 38px);
+      animation: moveFromRight 5s ease-in-out infinite;
+      animation-delay: 0.3s;
+    }
+
+    .ring-shape {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 8px solid #c89a38;
+      box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.55),
+        0 10px 18px rgba(118, 81, 26, 0.18);
+      background: transparent;
+      position: relative;
+      animation: spinRing 3.6s linear infinite;
+    }
+
+    .ring-shape::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border-top: 4px solid rgba(255,255,255,0.55);
+      border-left: 3px solid rgba(255,255,255,0.2);
+      transform: rotate(18deg);
+    }
+
+    .ring-right .ring-shape {
+      border-color: #d6ab4c;
+      animation-direction: reverse;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #d0a85a;
+      font-size: 26px;
+      animation: sparkleFloat 2.8s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .sparkle.one {
+      left: calc(50% - 190px);
+      top: 34px;
+    }
+
+    .sparkle.two {
+      right: calc(50% - 180px);
+      top: 112px;
+      animation-delay: 0.4s;
+    }
+
+    .sparkle.three {
+      left: calc(50% - 12px);
+      top: 20px;
+      font-size: 18px;
+      animation-delay: 0.7s;
+    }
+
+    .message {
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 23px;
+      line-height: 1.6;
+      color: #5e4a3a;
+      font-weight: 600;
+    }
+
+    .date-row {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 30px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: center;
+      border-top: 2px dashed #b08a56;
+      border-bottom: 2px dashed #b08a56;
+    }
+
+    .date-side {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #6a513e;
+      font-weight: 700;
+    }
+
+    .date-number {
+      font-size: 84px;
+      font-weight: 700;
+      color: #2b211b;
+      padding: 0 22px;
+      border-left: 2px solid #b08a56;
+      border-right: 2px solid #b08a56;
+      line-height: 1;
+    }
+
+    .countdown-title {
+      font-size: 28px;
+      color: #7b6047;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .countdown {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .count-box {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid #dfc39a;
+      border-radius: 18px;
+      padding: 18px 10px;
+      box-shadow: 0 8px 18px rgba(112, 77, 35, 0.08);
+    }
+
+    .count-value {
+      font-size: 38px;
+      color: #3f2f24;
+      font-weight: 700;
+    }
+
+    .count-label {
+      margin-top: 4px;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #8b6d4b;
+    }
+
+    .location-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid #dec092;
+      border-radius: 22px;
+      padding: 28px 20px;
+      box-shadow: 0 10px 24px rgba(105, 73, 35, 0.07);
+    }
+
+    .location-title {
+      font-size: 30px;
+      color: #5e4733;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .hall-name {
+      font-size: 28px;
+      color: #4e3929;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .address {
+      font-size: 21px;
+      line-height: 1.7;
+      color: #725b45;
+      font-weight: 600;
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 18px;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #c79a52, #a97a35);
+      color: #fffaf2;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(110, 74, 30, 0.18);
+      transition: 0.25s ease;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: #8c6c49;
+      font-size: 15px;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes moveFromLeft {
+      0% {
+        transform: translateX(-260px) scale(0.65) rotate(-220deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      38% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      55% {
+        transform: translateX(12px) translateY(-5px) scale(1.04) rotate(10deg);
+        opacity: 1;
+      }
+      78% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-260px) scale(0.65) rotate(-220deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes moveFromRight {
+      0% {
+        transform: translateX(260px) scale(0.65) rotate(220deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      38% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      55% {
+        transform: translateX(-12px) translateY(-5px) scale(1.04) rotate(-10deg);
+        opacity: 1;
+      }
+      78% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(260px) scale(0.65) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateY(-10px) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .inner {
+        padding: 38px 18px 26px;
+      }
+
+      .name {
+        font-size: 58px;
+      }
+
+      .ampersand {
+        font-size: 42px;
+      }
+
+      .ring-left {
+        left: calc(50% - 125px);
+      }
+
+      .ring-right {
+        left: calc(50% + 25px);
+      }
+
+      .ring-mover {
+        width: 78px;
+        height: 78px;
+        top: 66px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .date-row {
+        grid-template-columns: 1fr;
+      }
+
+      .date-number {
+        border-left: none;
+        border-right: none;
+        border-top: 2px solid #b08a56;
+        border-bottom: 2px solid #b08a56;
+        padding: 12px 0;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .location-title {
+        font-size: 25px;
+      }
+
+      .hall-name {
+        font-size: 24px;
+      }
+
+      .address {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="inner">
+      <div class="top-text">You Are Invited</div>
+      <div class="mini-line"></div>
+      <div class="sub-text">To celebrate our special day</div>
+
+      <div class="names-box">
+        <div class="rings-stage">
+          <div class="ring-mover ring-left">
+            <div class="ring-shape"></div>
+          </div>
+
+          <div class="ring-mover ring-right">
+            <div class="ring-shape"></div>
+          </div>
+
+          <div class="sparkle one">✦</div>
+          <div class="sparkle two">✦</div>
+          <div class="sparkle three">✦</div>
+        </div>
+
+        <div class="name">Bilal</div>
+        <div class="ampersand">&</div>
+        <div class="name">Rawan</div>
+      </div>
+
+      <div class="message">
+        With hearts full of love and joy, we invite you to join us and celebrate a beautiful beginning together.
+      </div>
+
+      <div class="date-row">
+        <div class="date-side">
+          Thursday<br>
+          April 2026
+        </div>
+
+        <div class="date-number">23</div>
+
+        <div class="date-side">
+          At 6:00 PM<br>
+          Evening Celebration
+        </div>
+      </div>
+
+      <div class="countdown-title">Countdown To The Event</div>
+
+      <div class="countdown">
+        <div class="count-box">
+          <div class="count-value" id="days">00</div>
+          <div class="count-label">Days</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-value" id="hours">00</div>
+          <div class="count-label">Hours</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-value" id="minutes">00</div>
+          <div class="count-label">Minutes</div>
+        </div>
+
+        <div class="count-box">
+          <div class="count-value" id="seconds">00</div>
+          <div class="count-label">Seconds</div>
+        </div>
+      </div>
+
+      <div class="location-box">
+        <div class="location-title">Event Location</div>
+        <div class="hall-name">Luna Hall - Louvre Heights</div>
+        <div class="address">
+          Dar El Asleha Wel Zakhira,<br>
+          Salah Salem Road, Nasr City, Cairo
+        </div>
+
+        <a
+          class="map-btn"
+          href="https://maps.google.com/?q=Luna+Hall+Louvre+Heights+Nasr+City+Cairo"
+          target="_blank"
+        >
+          Open Location
+        </a>
+      </div>
+
+      <div class="footer-note">
+        Edit names, date, time, and location directly inside this file.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // غير التاريخ هنا
+    const targetDate = new Date("2026-04-23T18:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
